@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KM Tax Logbook Australia</title>
+ <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#14243a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KM Logbook">
+<link rel="apple-touch-icon" href="./icon-192.png"> 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#14243a;--gold:#d6ad52;--bg:#f3f5f8;--card:#fff;--muted:#667085;--line:#e3e7ed}
@@ -1086,6 +1092,15 @@ function stopGPSTracking() {
   );
 }
 
+</script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(() => console.log('KM Logbook mobile app ready'))
+      .catch(error => console.error('Service worker error:', error));
+  });
+}
 </script>
 </body>
 </html>
