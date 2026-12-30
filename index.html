@@ -365,14 +365,38 @@ document.getElementById('totalKm').textContent =
 }
 
 function resetTrip(){
- editingTripId=null;
- document.getElementById('tripForm').reset();
- setVal('date',new Date().toISOString().slice(0,10));
- document.getElementById('tripError').textContent='';
- document.getElementById('tripHeading').textContent='Record a trip';
- document.getElementById('tripSubmit').textContent='Save trip';
- document.getElementById('cancelEdit').classList.add('hidden');
+
+  editingTripId = null;
+
+  document.getElementById('tripForm').reset();
+
+  setVal('date', new Date().toISOString().slice(0,10));
+
+  // Automatically use the previous trip's ending odometer.
+  const latestTrip = state.trips
+    .slice()
+    .sort((a,b) => b.date.localeCompare(a.date))[0];
+
+  if (latestTrip && latestTrip.end != null) {
+    setVal('startOdo', latestTrip.end);
+  }
+
+  document.getElementById('endOdo').value = '';
+  document.getElementById('gpsTripKm').value = '';
+
+  document.getElementById('gpsDistanceDisplay').textContent = '0.00 km';
+  document.getElementById('gpsStatus').textContent =
+    'GPS tracking is currently stopped.';
+
+  document.getElementById('tripError').textContent = '';
+
+  document.getElementById('tripHeading').textContent = 'Record a trip';
+
+  document.getElementById('tripSubmit').textContent = 'Save trip';
+
+  document.getElementById('cancelEdit').classList.add('hidden');
 }
+
 function cancelEdit(){resetTrip();showTab('records')}
 
 function editTrip(id){
@@ -1069,18 +1093,33 @@ function stopGPSTracking() {
   navigator.geolocation.clearWatch(gpsWatchId);
   gpsWatchId = null;
 
-  const kilometres = gpsDistance.toFixed(2);
+  const kilometres = Number(gpsDistance.toFixed(2));
+
+  const startOdo = Number(
+    document.getElementById("startOdo").value
+  );
+
+  const endOdoField = document.getElementById("endOdo");
 
   document.getElementById("gpsStatus").textContent =
     "GPS stopped - review your trip.";
 
   document.getElementById("gpsDistanceDisplay").textContent =
-    kilometres + " km";
+    kilometres.toFixed(2) + " km";
 
-  document.getElementById("gpsTripKm").value = kilometres;
+  document.getElementById("gpsTripKm").value =
+    kilometres.toFixed(2);
+
+  if (
+    document.getElementById("startOdo").value !== "" &&
+    Number.isFinite(startOdo)
+  ) {
+    endOdoField.value =
+      (startOdo + kilometres).toFixed(1);
+  }
 
   document.getElementById("tripError").textContent =
-    "GPS distance is an estimate. Check actual odometer readings.";
+    "GPS distance is an estimate. Verify your ending odometer against the vehicle odometer before saving.";
 
   gpsStartPosition = null;
   gpsLastPosition = null;
@@ -1088,7 +1127,8 @@ function stopGPSTracking() {
 
   alert(
     "GPS trip finished. Estimated distance: " +
-    kilometres + " km"
+    kilometres.toFixed(2) +
+    " km. Ending odometer calculated - please verify."
   );
 }
 
