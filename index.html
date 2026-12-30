@@ -223,9 +223,16 @@ function showTab(name){
     // Automatically fill the previous ending odometer.
     if (!editingTripId && !val('startOdo')) {
 
-     const latestTrip = state.trips
+  const latestTrip = state.trips
   .filter(t => t.end !== null && t.end !== undefined && t.end !== '')
-  .sort((a,b) => b.date.localeCompare(a.date))[0];
+  .sort((a,b) => {
+    const dateCompare = b.date.localeCompare(a.date);
+
+    if (dateCompare !== 0) return dateCompare;
+
+    return (b.createdAt || '').localeCompare(a.createdAt || '');
+  })[0];
+
 
 if (latestTrip) {
   setVal('startOdo', latestTrip.end);
