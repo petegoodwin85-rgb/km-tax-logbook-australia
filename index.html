@@ -241,7 +241,6 @@ function showTab(name) {
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
 function setSignedInUI(user){
