@@ -204,7 +204,7 @@ function km(t){return Number(t.end)-Number(t.start)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showMessage(id,msg,isError=false){const el=document.getElementById(id);el.textContent=msg;el.style.color=isError?'#b42318':'#18794e'}
 
-function showTab(name){
+function showTab(name) {
 
   document.querySelectorAll('.page').forEach(x =>
     x.classList.toggle('hidden', x.id !== name)
@@ -220,26 +220,27 @@ function showTab(name){
       setVal('date', new Date().toISOString().slice(0,10));
     }
 
-    // Automatically fill the previous ending odometer.
     if (!editingTripId && !val('startOdo')) {
 
-  const latestTrip = state.trips
-  .filter(t => t.end !== null && t.end !== undefined && t.end !== '')
-  .sort((a,b) => {
-    const dateCompare = b.date.localeCompare(a.date);
+      const latestTrip = state.trips
+        .filter(t => t.end !== null && t.end !== undefined && t.end !== '')
+        .sort((a,b) => {
+          const dateCompare = b.date.localeCompare(a.date);
 
-    if (dateCompare !== 0) return dateCompare;
+          if (dateCompare !== 0) return dateCompare;
 
-    return (b.createdAt || '').localeCompare(a.createdAt || '');
-  })[0];
+          return (b.createdAt || '').localeCompare(a.createdAt || '');
+        })[0];
 
-
-if (latestTrip) {
-  setVal('startOdo', latestTrip.end);
-}
+      if (latestTrip) {
+        setVal('startOdo', latestTrip.end);
+      }
+    }
+  }
 
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
 
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 
