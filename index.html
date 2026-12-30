@@ -223,15 +223,13 @@ function showTab(name){
     // Automatically fill the previous ending odometer.
     if (!editingTripId && !val('startOdo')) {
 
-      const latestTrip = state.trips
-        .slice()
-        .sort((a,b) => b.date.localeCompare(a.date))[0];
+     const latestTrip = state.trips
+  .filter(t => t.end !== null && t.end !== undefined && t.end !== '')
+  .sort((a,b) => b.date.localeCompare(a.date))[0];
 
-      if (latestTrip && latestTrip.end != null) {
-        setVal('startOdo', latestTrip.end);
-      }
-    }
-  }
+if (latestTrip) {
+  setVal('startOdo', latestTrip.end);
+}
 
   window.scrollTo({top:0,behavior:'smooth'});
 }
