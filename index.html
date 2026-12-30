@@ -282,7 +282,11 @@ async function activateUser(user){setSignedInUI(user);await loadCloudData()}
 async function loadCloudData(){
 
   const [tripsRes,vehicleRes,subscriptionRes]=await Promise.all([
-    db.from('trips').select('*').order('trip_date',{ascending:false}),
+   db.from('trips')
+  .select('*')
+  .order('trip_date',{ascending:false})
+  .order('created_at',{ascending:false}),
+
     db.from('vehicles').select('*').order('created_at',{ascending:false}).limit(1),
    db.from('subscriptions')
   .select('status')
