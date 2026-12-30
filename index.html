@@ -328,15 +328,19 @@ if (!isSubscribed) {
 
   document.getElementById('subscribeButton').disabled = isSubscribed;
 
-  state.trips=(tripsRes.data||[]).map(t=>({
-    id:t.id,date:t.trip_date,type:t.trip_type||'Business',
-    start:t.start_odometer,end:t.end_odometer,
-   from:t.start_location,
-to:t.end_location,
-purpose:t.purpose,
-gpsDistance:t.gps_distance_km
+state.trips=(tripsRes.data||[]).map(t=>({
+  id:t.id,
+  date:t.trip_date,
+  createdAt:t.created_at,
+  type:t.trip_type||'Business',
+  start:t.start_odometer,
+  end:t.end_odometer,
+  from:t.start_location,
+  to:t.end_location,
+  purpose:t.purpose,
+  gpsDistance:t.gps_distance_km
+}));
 
-  }));
 
   const v=(vehicleRes.data||[])[0];
   state.vehicleId=v?.id||null;
